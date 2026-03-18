@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Sylla POS - Édition Pro</title>
+    <title>SYLLA</title>
     <!-- Balises PWA pour rendre l'application installable sur mobile/desktop -->
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
@@ -64,8 +64,8 @@
     <div id="login-screen" class="fixed inset-0 bg-dark-900 z-[100] flex items-center justify-center backdrop-blur-md p-4">
         <div class="bg-white p-8 md:p-10 rounded-2xl shadow-2xl w-full max-w-md flex flex-col items-center relative overflow-hidden">
             <div class="absolute top-0 w-full h-2 bg-brand-600"></div>
-            <div class="bg-brand-50 text-brand-600 p-4 rounded-2xl font-black text-4xl shadow-sm mb-6 mt-2">SY</div>
-            <h2 class="text-2xl font-bold text-slate-800 tracking-tight mb-2 text-center">Sylla POS Pro</h2>
+            <img src="https://i.goopics.net/5d9xgx.jpg" alt="Logo SYLLA" class="w-24 h-24 rounded-2xl shadow-md mb-4 mt-2 object-cover border border-slate-100">
+            <h2 class="text-2xl font-black text-slate-800 tracking-tight mb-2 text-center uppercase">SYLLA</h2>
             <p class="text-sm text-slate-500 mb-6 text-center">Identifiez-vous pour ouvrir la caisse</p>
             
             <div class="w-full mb-4">
@@ -102,214 +102,224 @@
                     <button onclick="login()" class="bg-green-50 hover:bg-green-100 text-green-600 p-4 rounded-xl text-xl transition"><i class="fa-solid fa-check"></i></button>
                 </div>
             </div>
-            <p class="text-xs text-slate-400 mt-6 font-medium tracking-wide">© 2026 Sylla POS - Tous droits réservés</p>
+            <p class="text-xs text-slate-400 mt-6 font-medium tracking-wide">© 2026 SYLLA - Tous droits réservés</p>
         </div>
     </div>
 
     <!-- CONTENEUR PRINCIPAL DE L'APP -->
-    <div id="app-container" class="hidden w-full h-full flex flex-col md:flex-row">
+    <div id="app-container" class="hidden w-full h-[100dvh] flex flex-col md:flex-row">
 
-    <!-- SIDEBAR (Menu bas sur mobile, gauche sur desktop) -->
-    <nav class="w-full md:w-24 h-16 md:h-full bg-dark-900 flex flex-row md:flex-col items-center justify-around md:justify-start md:py-6 px-4 md:px-0 z-50 shadow-xl border-t md:border-t-0 md:border-r border-dark-800 order-2 md:order-1">
-        <div class="hidden md:flex bg-brand-600 text-white w-12 h-12 rounded-xl font-black text-xl items-center justify-center shadow-lg mb-4">SY</div>
-        <div class="flex flex-row md:flex-col gap-2 md:gap-3 w-full md:px-3 justify-around">
-            <button onclick="switchView('view-pos')" id="nav-pos" class="nav-btn w-12 h-12 md:w-full md:aspect-square rounded-xl flex flex-col items-center justify-center gap-1 md:gap-1.5 text-white bg-brand-600 shadow-md transition"><i class="fa-solid fa-cash-register md:text-xl"></i><span class="text-[8px] md:text-[10px] font-bold uppercase tracking-wider hidden md:block">Caisse</span></button>
-            <button onclick="switchView('view-stock')" id="nav-stock" class="nav-btn admin-only w-12 h-12 md:w-full md:aspect-square rounded-xl flex flex-col items-center justify-center gap-1 md:gap-1.5 text-slate-400 hover:text-white hover:bg-slate-800 transition"><i class="fa-solid fa-boxes-stacked md:text-xl"></i><span class="text-[8px] md:text-[10px] font-bold uppercase tracking-wider hidden md:block">Stock</span></button>
-            <button onclick="switchView('view-dashboard')" id="nav-dashboard" class="nav-btn admin-only w-12 h-12 md:w-full md:aspect-square rounded-xl flex flex-col items-center justify-center gap-1 md:gap-1.5 text-slate-400 hover:text-white hover:bg-slate-800 transition"><i class="fa-solid fa-chart-pie md:text-xl"></i><span class="text-[8px] md:text-[10px] font-bold uppercase tracking-wider hidden md:block">Gestion</span></button>
-            <button onclick="switchView('view-settings')" id="nav-settings" class="nav-btn admin-only w-12 h-12 md:w-full md:aspect-square rounded-xl flex flex-col items-center justify-center gap-1 md:gap-1.5 text-slate-400 hover:text-white hover:bg-slate-800 transition"><i class="fa-solid fa-sliders md:text-xl"></i><span class="text-[8px] md:text-[10px] font-bold uppercase tracking-wider hidden md:block">Admin</span></button>
-            <button onclick="logout()" class="md:hidden w-12 h-12 rounded-xl flex flex-col items-center justify-center text-slate-400 hover:text-white hover:bg-red-500 transition"><i class="fa-solid fa-right-from-bracket"></i></button>
-        </div>
-        <div class="mt-auto hidden md:flex flex-col gap-3 w-full px-3">
-            <button onclick="logout()" class="w-full aspect-square rounded-xl flex flex-col items-center justify-center gap-1.5 text-slate-400 hover:text-white hover:bg-red-500 transition"><i class="fa-solid fa-right-from-bracket text-xl"></i><span class="text-[10px] font-bold uppercase tracking-wider">Quitter</span></button>
-            <div class="text-[9px] text-slate-500 text-center font-bold leading-tight">© 2026 SYLLA<br>+225 07 58 24 55 30</div>
-        </div>
-    </nav>
+        <!-- SIDEBAR (Menu bas sur mobile, gauche sur desktop) -->
+        <nav class="w-full md:w-24 h-16 md:h-full bg-dark-900 flex flex-row md:flex-col items-center justify-around md:justify-start md:py-6 px-4 md:px-0 z-50 shadow-[0_-4px_10px_rgba(0,0,0,0.2)] md:shadow-xl md:border-r border-dark-800 order-2 md:order-1 flex-shrink-0">
+            <img src="https://i.goopics.net/5d9xgx.jpg" alt="Logo SYLLA" class="hidden md:block w-12 h-12 rounded-xl object-cover shadow-lg mb-4 border border-dark-800">
+            <div class="flex flex-row md:flex-col gap-2 md:gap-3 w-full md:px-3 justify-around">
+                <button onclick="switchView('view-pos')" id="nav-pos" class="nav-btn w-12 h-12 md:w-full md:aspect-square rounded-xl flex flex-col items-center justify-center gap-1 md:gap-1.5 text-white bg-brand-600 shadow-md transition"><i class="fa-solid fa-cash-register md:text-xl"></i><span class="text-[8px] md:text-[10px] font-bold uppercase tracking-wider hidden md:block">Caisse</span></button>
+                <button onclick="switchView('view-stock')" id="nav-stock" class="nav-btn admin-only w-12 h-12 md:w-full md:aspect-square rounded-xl flex flex-col items-center justify-center gap-1 md:gap-1.5 text-slate-400 hover:text-white hover:bg-slate-800 transition"><i class="fa-solid fa-boxes-stacked md:text-xl"></i><span class="text-[8px] md:text-[10px] font-bold uppercase tracking-wider hidden md:block">Stock</span></button>
+                <button onclick="switchView('view-dashboard')" id="nav-dashboard" class="nav-btn admin-only w-12 h-12 md:w-full md:aspect-square rounded-xl flex flex-col items-center justify-center gap-1 md:gap-1.5 text-slate-400 hover:text-white hover:bg-slate-800 transition"><i class="fa-solid fa-chart-pie md:text-xl"></i><span class="text-[8px] md:text-[10px] font-bold uppercase tracking-wider hidden md:block">Gestion</span></button>
+                <button onclick="switchView('view-settings')" id="nav-settings" class="nav-btn admin-only w-12 h-12 md:w-full md:aspect-square rounded-xl flex flex-col items-center justify-center gap-1 md:gap-1.5 text-slate-400 hover:text-white hover:bg-slate-800 transition"><i class="fa-solid fa-sliders md:text-xl"></i><span class="text-[8px] md:text-[10px] font-bold uppercase tracking-wider hidden md:block">Admin</span></button>
+                <button onclick="logout()" class="md:hidden w-12 h-12 rounded-xl flex flex-col items-center justify-center text-slate-400 hover:text-white hover:bg-red-500 transition"><i class="fa-solid fa-right-from-bracket"></i></button>
+            </div>
+            <div class="mt-auto hidden md:flex flex-col gap-3 w-full px-3">
+                <button onclick="logout()" class="w-full aspect-square rounded-xl flex flex-col items-center justify-center gap-1.5 text-slate-400 hover:text-white hover:bg-red-500 transition"><i class="fa-solid fa-right-from-bracket text-xl"></i><span class="text-[10px] font-bold uppercase tracking-wider">Quitter</span></button>
+                <div class="text-[9px] text-slate-500 text-center font-bold leading-tight">© 2026 SYLLA<br>+225 07 58 24 55 30</div>
+            </div>
+        </nav>
 
-    <main class="flex-1 h-full relative overflow-hidden bg-slate-50 order-1 md:order-2">
-    
-        <!-- VUE 1 : CAISSE (POS) -->
-        <div id="view-pos" class="flex flex-col lg:flex-row h-full w-full">
-            <!-- Catalogue -->
-            <div class="w-full lg:w-2/3 h-[50vh] lg:h-full flex flex-col bg-slate-50 relative z-0 border-b lg:border-b-0 border-slate-200">
-                <header class="bg-white px-4 md:px-6 py-3 md:py-4 flex justify-between items-center border-b border-slate-200">
-                    <div class="hidden md:block">
-                        <h1 class="text-xl font-black text-slate-800 tracking-tight" id="header-caisse-name">Terminal 01</h1>
-                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-widest" id="header-user-name">KOFFI S. • <span id="header-user-role" class="text-brand-600">OPÉRATEUR</span></p>
-                    </div>
-                    <div class="relative w-full md:w-1/2 max-w-md">
-                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400"></i>
-                        <input type="text" id="search-input" onkeyup="filterProducts(this.value)" placeholder="Scanner ou rechercher..." class="w-full pl-10 pr-4 py-2 bg-slate-100 border-none rounded-full focus:ring-2 focus:ring-brand-500 focus:bg-white transition text-sm font-medium" autofocus>
-                    </div>
-                </header>
+        <main class="flex-1 h-full relative overflow-hidden bg-slate-50 order-1 md:order-2">
+        
+            <!-- VUE 1 : CAISSE (POS) -->
+            <div id="view-pos" class="flex flex-col lg:flex-row h-full w-full relative">
+                <!-- Catalogue -->
+                <div class="w-full lg:w-2/3 h-full flex flex-col bg-slate-50 relative z-0 lg:border-r border-slate-200">
+                    <header class="bg-white px-4 md:px-6 py-3 md:py-4 flex justify-between items-center border-b border-slate-200">
+                        <div class="hidden md:block">
+                            <h1 class="text-xl font-black text-slate-800 tracking-tight" id="header-caisse-name">Terminal 01</h1>
+                            <p class="text-xs font-semibold text-slate-500 uppercase tracking-widest"><span id="header-user-name">KOFFI S.</span> • <span id="header-user-role" class="text-brand-600">OPÉRATEUR</span></p>
+                        </div>
+                        <div class="relative w-full md:w-1/2 max-w-md">
+                            <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400"></i>
+                            <input type="text" id="search-input" onkeyup="filterProducts(this.value)" placeholder="Scanner ou rechercher..." class="w-full pl-10 pr-4 py-3 md:py-2 bg-slate-100 border-none rounded-full focus:ring-2 focus:ring-brand-500 focus:bg-white transition text-sm md:text-base font-medium" autofocus>
+                        </div>
+                    </header>
 
-                <div id="categories-container" class="px-4 md:px-6 py-2 flex gap-2 overflow-x-auto bg-white border-b border-slate-100 no-scrollbar">
-                    <!-- JS -->
-                </div>
-
-                <div class="flex-1 p-3 md:p-6 overflow-y-auto">
-                    <div class="grid grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3" id="products-grid">
+                    <div id="categories-container" class="px-4 md:px-6 py-3 md:py-2 flex gap-2 overflow-x-auto bg-white border-b border-slate-100 no-scrollbar">
                         <!-- JS -->
                     </div>
-                </div>
-            </div>
 
-            <!-- Caisse / Panier -->
-            <div class="w-full lg:w-1/3 h-[50vh] lg:h-full bg-white border-l border-slate-200 flex flex-col relative z-10 lg:shadow-[-10px_0_15px_-3px_rgba(0,0,0,0.02)]">
-                <div class="px-4 md:px-6 py-3 border-b border-slate-100 flex justify-between items-center">
-                    <h2 class="text-lg font-black text-slate-800 tracking-tight">Commande</h2>
-                    <button onclick="clearCart()" class="text-red-500 hover:bg-red-50 p-2 rounded-lg transition" title="Vider"><i class="fa-solid fa-trash-can"></i></button>
-                </div>
-
-                <div class="flex-1 overflow-y-auto p-3 flex flex-col gap-2 bg-slate-50/50" id="cart-items">
-                    <!-- JS -->
-                </div>
-
-                <!-- Section Promo & Paiement -->
-                <div class="p-4 border-t border-slate-200 bg-white">
-                    <div class="flex gap-2 mb-3">
-                        <input type="text" id="promo-code-input" placeholder="Code Promo" class="flex-1 px-3 py-2 border border-slate-200 rounded-lg text-sm uppercase font-bold focus:ring-2 focus:ring-brand-500 outline-none">
-                        <button onclick="applyPromoCode()" class="bg-slate-800 text-white px-4 rounded-lg text-sm font-bold hover:bg-slate-700 transition">Appliquer</button>
+                    <div class="flex-1 p-3 md:p-6 overflow-y-auto pb-24 lg:pb-6">
+                        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3" id="products-grid">
+                            <!-- JS -->
+                        </div>
                     </div>
 
-                    <div class="space-y-1 mb-3 text-sm font-medium">
-                        <div class="flex justify-between text-slate-500"><span>Sous-total</span><span id="subtotal">0 F</span></div>
-                        <div class="flex justify-between text-brand-600 hidden" id="promo-discount-row"><span>Remise (<span id="promo-name"></span>)</span><span id="promo-amount">-0 F</span></div>
-                        <div class="flex justify-between text-xl md:text-2xl font-black text-slate-800 pt-2 mt-2 border-t border-slate-100"><span>Total</span><span id="total">0 F</span></div>
-                    </div>
-
-                    <div class="grid grid-cols-3 gap-2 mb-3">
-                        <button id="btn-pay-especes" onclick="selectPaymentMethod('especes')" class="border-2 border-brand-500 bg-brand-50 text-brand-700 py-2 md:py-3 rounded-xl font-bold flex flex-col items-center justify-center gap-1 transition">
-                            <i class="fa-solid fa-money-bill-wave text-base md:text-lg"></i><span class="text-[9px] md:text-[10px] uppercase tracking-wider">Espèces</span>
-                        </button>
-                        <button id="btn-pay-mobile" onclick="selectPaymentMethod('mobile')" class="border border-slate-200 text-slate-600 hover:bg-slate-50 py-2 md:py-3 rounded-xl font-bold flex flex-col items-center justify-center gap-1 transition">
-                            <i class="fa-solid fa-mobile-screen text-base md:text-lg"></i><span class="text-[9px] md:text-[10px] uppercase tracking-wider">Mobile</span>
-                        </button>
-                        <button id="btn-pay-carte" onclick="selectPaymentMethod('carte')" class="border border-slate-200 text-slate-600 hover:bg-slate-50 py-2 md:py-3 rounded-xl font-bold flex flex-col items-center justify-center gap-1 transition">
-                            <i class="fa-regular fa-credit-card text-base md:text-lg"></i><span class="text-[9px] md:text-[10px] uppercase tracking-wider">Carte</span>
-                        </button>
-                    </div>
-
-                    <button onclick="processPayment()" id="pay-button" class="w-full bg-brand-600 hover:bg-brand-700 text-white text-lg md:text-xl font-black py-3 md:py-4 rounded-xl shadow-lg shadow-brand-500/30 transition disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none flex items-center justify-center gap-2" disabled>
-                        ENCAISSER
+                    <!-- Bouton Flottant Mobile (Panier) -->
+                    <button onclick="toggleMobileCart()" class="lg:hidden absolute bottom-6 right-6 bg-brand-600 text-white h-14 px-6 rounded-full shadow-[0_10px_25px_rgba(99,102,241,0.5)] z-40 flex items-center justify-center gap-3 font-black text-lg transition-transform active:scale-95">
+                        <i class="fa-solid fa-basket-shopping"></i>
+                        <span id="mobile-cart-total">0 F</span>
+                        <div id="mobile-cart-badge" class="absolute -top-2 -right-2 bg-red-500 text-white text-[11px] w-6 h-6 rounded-full flex items-center justify-center border-2 border-white hidden">0</div>
                     </button>
                 </div>
-            </div>
-        </div>
 
-        <!-- VUE 2 : STOCK -->
-        <div id="view-stock" class="hidden h-full w-full bg-slate-50 flex flex-col">
-            <header class="bg-white px-4 md:px-8 py-4 md:py-6 border-b border-slate-200 flex justify-between items-center">
-                <div><h2 class="text-xl md:text-2xl font-black text-slate-800 tracking-tight">Inventaire</h2><p class="text-xs md:text-sm text-slate-500">Gérez vos produits et stocks</p></div>
-                <button onclick="openAddProductModal()" class="bg-brand-600 hover:bg-brand-700 text-white px-4 md:px-6 py-2 md:py-2.5 rounded-lg font-bold shadow-md shadow-brand-500/20 transition flex items-center gap-2"><i class="fa-solid fa-plus"></i> <span class="hidden md:inline">Nouveau</span></button>
-            </header>
-            <div class="p-4 md:p-8 flex-1 overflow-y-auto">
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left text-sm min-w-[600px]">
-                            <thead class="bg-slate-50 text-slate-500 font-semibold border-b border-slate-200 uppercase tracking-wider text-[10px] md:text-[11px]">
-                                <tr><th class="p-3 md:p-4">Image</th><th class="p-3 md:p-4">Réf & Catégorie</th><th class="p-3 md:p-4">Désignation</th><th class="p-3 md:p-4">Prix</th><th class="p-3 md:p-4">Stock</th><th class="p-3 md:p-4 text-right">Action</th></tr>
-                            </thead>
-                            <tbody id="stock-table-body" class="divide-y divide-slate-100"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- VUE 3 : DASHBOARD (GESTION) -->
-        <div id="view-dashboard" class="hidden h-full w-full bg-slate-50 flex flex-col">
-            <header class="bg-white px-4 md:px-8 py-4 md:py-6 border-b border-slate-200 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-                <div><h2 class="text-xl md:text-2xl font-black text-slate-800 tracking-tight">Comptabilité</h2><p class="text-xs md:text-sm text-slate-500">Suivi des performances & Export</p></div>
-                <div class="flex flex-wrap gap-2 md:gap-3 items-center bg-slate-50 p-2 rounded-lg border border-slate-200 w-full md:w-auto">
-                    <input type="date" id="export-start" class="px-2 py-1.5 md:py-2 border border-slate-200 rounded-md text-xs md:text-sm outline-none focus:border-brand-500 bg-white">
-                    <span class="text-slate-400 text-sm">à</span>
-                    <input type="date" id="export-end" class="px-2 py-1.5 md:py-2 border border-slate-200 rounded-md text-xs md:text-sm outline-none focus:border-brand-500 bg-white">
-                    <button onclick="exportCSV()" class="bg-emerald-100 text-emerald-700 hover:bg-emerald-200 px-3 md:px-5 py-1.5 md:py-2 rounded-md font-bold transition flex items-center gap-2 text-sm"><i class="fa-solid fa-file-excel"></i> <span class="hidden md:inline">Export Excel</span></button>
-                </div>
-            </header>
-            <div class="p-4 md:p-8 flex-1 overflow-y-auto flex flex-col gap-4 md:gap-6">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
-                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col relative overflow-hidden"><div class="absolute right-0 top-0 w-2 h-full bg-brand-500"></div><span class="text-slate-400 font-bold uppercase tracking-wider text-[10px] mb-1">Chiffre d'Affaires</span><span id="stat-revenue" class="text-2xl md:text-3xl font-black text-slate-800">0 F</span></div>
-                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col relative overflow-hidden"><div class="absolute right-0 top-0 w-2 h-full bg-emerald-500"></div><span class="text-slate-400 font-bold uppercase tracking-wider text-[10px] mb-1">Ventes Réalisées</span><span id="stat-sales-count" class="text-2xl md:text-3xl font-black text-slate-800">0</span></div>
-                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col relative overflow-hidden"><div class="absolute right-0 top-0 w-2 h-full bg-purple-500"></div><span class="text-slate-400 font-bold uppercase tracking-wider text-[10px] mb-1">Articles Vendus</span><span id="stat-items-sold" class="text-2xl md:text-3xl font-black text-slate-800">0</span></div>
-                </div>
-                
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 flex-1 flex flex-col overflow-hidden">
-                    <div class="p-4 md:p-5 border-b border-slate-100 flex flex-col md:flex-row justify-between items-start md:items-center gap-3 bg-slate-50/50">
-                        <h3 class="font-bold text-slate-800">Historique des transactions</h3>
-                        <div class="relative w-full md:w-auto">
-                            <i class="fa-solid fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 text-xs"></i>
-                            <input type="text" id="search-ticket-input" placeholder="N° Ticket (ex: TK-...)" class="pl-8 pr-3 py-2 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 outline-none w-full md:w-64" onkeypress="if(event.key==='Enter') searchTicket()">
-                            <button onclick="searchTicket()" class="absolute right-1 top-1/2 transform -translate-y-1/2 bg-slate-800 text-white px-3 py-1 rounded-md text-xs font-bold">Chercher</button>
+                <!-- Caisse / Panier (Slide-over sur mobile, fixe sur desktop) -->
+                <div id="cart-panel" class="w-full lg:w-1/3 h-full bg-white flex flex-col fixed inset-0 z-[60] lg:relative lg:z-10 shadow-2xl lg:shadow-none transform translate-y-full lg:translate-y-0 transition-transform duration-300 ease-in-out">
+                    <div class="px-4 md:px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-white">
+                        <h2 class="text-xl font-black text-slate-800 tracking-tight">Commande</h2>
+                        <div class="flex gap-2">
+                            <button onclick="clearCart()" class="text-red-500 bg-red-50 hover:bg-red-100 px-3 py-2 rounded-lg transition font-bold text-sm" title="Vider"><i class="fa-solid fa-trash-can md:mr-1"></i><span class="hidden md:inline">Vider</span></button>
+                            <button onclick="toggleMobileCart()" class="lg:hidden bg-slate-100 text-slate-600 px-3 py-2 rounded-lg font-bold"><i class="fa-solid fa-chevron-down"></i></button>
                         </div>
                     </div>
-                    <div class="flex-1 overflow-y-auto p-0">
-                        <table class="w-full text-left text-sm min-w-[600px]">
-                            <thead class="bg-white text-slate-400 font-semibold border-b border-slate-100 uppercase tracking-wider text-[10px] sticky top-0">
-                                <tr><th class="p-3">Date/Heure</th><th class="p-3">Ticket</th><th class="p-3">Caissier</th><th class="p-3">Méthode</th><th class="p-3 text-right">Montant</th><th class="p-3 text-center">Action</th></tr>
-                            </thead>
-                            <tbody id="sales-history-body" class="divide-y divide-slate-50"></tbody>
-                        </table>
+
+                    <div class="flex-1 overflow-y-auto p-3 flex flex-col gap-2 bg-slate-50/50" id="cart-items">
+                        <!-- JS -->
+                    </div>
+
+                    <!-- Section Promo & Paiement -->
+                    <div class="p-4 border-t border-slate-200 bg-white">
+                        <div class="flex gap-2 mb-3">
+                            <input type="text" id="promo-code-input" placeholder="Code Promo" class="flex-1 px-3 py-2 border border-slate-200 rounded-lg text-sm uppercase font-bold focus:ring-2 focus:ring-brand-500 outline-none">
+                            <button onclick="applyPromoCode()" class="bg-slate-800 text-white px-4 rounded-lg text-sm font-bold hover:bg-slate-700 transition">Appliquer</button>
+                        </div>
+
+                        <div class="space-y-1 mb-3 text-sm font-medium">
+                            <div class="flex justify-between text-slate-500"><span>Sous-total</span><span id="subtotal">0 F</span></div>
+                            <div class="flex justify-between text-brand-600 hidden" id="promo-discount-row"><span>Remise (<span id="promo-name"></span>)</span><span id="promo-amount">-0 F</span></div>
+                            <div class="flex justify-between text-xl md:text-2xl font-black text-slate-800 pt-2 mt-2 border-t border-slate-100"><span>Total</span><span id="total">0 F</span></div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2 mb-3">
+                            <button id="btn-pay-especes" onclick="selectPaymentMethod('especes')" class="border-2 border-brand-500 bg-brand-50 text-brand-700 py-2 md:py-3 rounded-xl font-bold flex flex-col items-center justify-center gap-1 transition">
+                                <i class="fa-solid fa-money-bill-wave text-base md:text-lg"></i><span class="text-[9px] md:text-[10px] uppercase tracking-wider">Espèces</span>
+                            </button>
+                            <button id="btn-pay-mobile" onclick="selectPaymentMethod('mobile')" class="border border-slate-200 text-slate-600 hover:bg-slate-50 py-2 md:py-3 rounded-xl font-bold flex flex-col items-center justify-center gap-1 transition">
+                                <i class="fa-solid fa-mobile-screen text-base md:text-lg"></i><span class="text-[9px] md:text-[10px] uppercase tracking-wider">Mobile</span>
+                            </button>
+                            <button id="btn-pay-carte" onclick="selectPaymentMethod('carte')" class="border border-slate-200 text-slate-600 hover:bg-slate-50 py-2 md:py-3 rounded-xl font-bold flex flex-col items-center justify-center gap-1 transition">
+                                <i class="fa-regular fa-credit-card text-base md:text-lg"></i><span class="text-[9px] md:text-[10px] uppercase tracking-wider">Carte</span>
+                            </button>
+                        </div>
+
+                        <button onclick="processPayment()" id="pay-button" class="w-full bg-brand-600 hover:bg-brand-700 text-white text-lg md:text-xl font-black py-3 md:py-4 rounded-xl shadow-lg shadow-brand-500/30 transition disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none flex items-center justify-center gap-2" disabled>
+                            ENCAISSER
+                        </button>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <!-- VUE 4 : ADMIN (PARAMÈTRES) -->
-        <div id="view-settings" class="hidden h-full w-full bg-slate-50 flex flex-col">
-            <header class="bg-white px-4 md:px-8 py-4 md:py-6 border-b border-slate-200">
-                <h2 class="text-xl md:text-2xl font-black text-slate-800 tracking-tight">Administration</h2>
-                <p class="text-xs md:text-sm text-slate-500">Configuration globale et Sécurité</p>
-            </header>
-            <div class="p-4 md:p-8 flex-1 overflow-y-auto grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-8 items-start">
-                
-                <div class="bg-white p-4 md:p-6 rounded-2xl shadow-sm border border-slate-200">
-                    <h3 class="font-bold text-slate-800 mb-5 flex items-center gap-2"><i class="fa-solid fa-receipt text-brand-500"></i> Identité & Ticket</h3>
-                    <div class="space-y-4 text-sm">
-                        <div><label class="block font-semibold text-slate-600 mb-1">Nom de la boutique</label><input type="text" id="set-store-name" class="w-full p-2.5 border border-slate-200 rounded-lg bg-slate-50"></div>
-                        <div><label class="block font-semibold text-slate-600 mb-1">Adresse</label><input type="text" id="set-store-address" class="w-full p-2.5 border border-slate-200 rounded-lg bg-slate-50"></div>
-                        <div><label class="block font-semibold text-slate-600 mb-1">Téléphone</label><input type="text" id="set-store-phone" class="w-full p-2.5 border border-slate-200 rounded-lg bg-slate-50"></div>
-                        <div><label class="block font-semibold text-slate-600 mb-1">Infos Légales (RCCM/NIF)</label><input type="text" id="set-store-legal" class="w-full p-2.5 border border-slate-200 rounded-lg bg-slate-50"></div>
-                        <div><label class="block font-semibold text-slate-600 mb-1">Politique de retour (Texte libre)</label><input type="text" id="set-store-return" class="w-full p-2.5 border border-slate-200 rounded-lg bg-slate-50" placeholder="Ex: Ni repris ni échangé."></div>
-                        <button onclick="saveSettings()" class="bg-brand-600 text-white px-4 py-3 rounded-lg font-bold w-full hover:bg-brand-700 transition shadow-md">Sauvegarder l'identité</button>
+            <!-- VUE 2 : STOCK -->
+            <div id="view-stock" class="hidden h-full w-full bg-slate-50 flex flex-col">
+                <header class="bg-white px-4 md:px-8 py-4 md:py-6 border-b border-slate-200 flex justify-between items-center">
+                    <div><h2 class="text-xl md:text-2xl font-black text-slate-800 tracking-tight">Inventaire</h2><p class="text-xs md:text-sm text-slate-500">Gérez vos produits et stocks</p></div>
+                    <button onclick="openAddProductModal()" class="bg-brand-600 hover:bg-brand-700 text-white px-4 md:px-6 py-2 md:py-2.5 rounded-lg font-bold shadow-md shadow-brand-500/20 transition flex items-center gap-2"><i class="fa-solid fa-plus"></i> <span class="hidden md:inline">Nouveau</span></button>
+                </header>
+                <div class="p-4 md:p-8 flex-1 overflow-y-auto">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm min-w-[600px]">
+                                <thead class="bg-slate-50 text-slate-500 font-semibold border-b border-slate-200 uppercase tracking-wider text-[10px] md:text-[11px]">
+                                    <tr><th class="p-3 md:p-4">Image</th><th class="p-3 md:p-4">Réf & Catégorie</th><th class="p-3 md:p-4">Désignation</th><th class="p-3 md:p-4">Prix</th><th class="p-3 md:p-4">Stock</th><th class="p-3 md:p-4 text-right">Action</th></tr>
+                                </thead>
+                                <tbody id="stock-table-body" class="divide-y divide-slate-100"></tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
+            </div>
 
-                <div class="flex flex-col gap-4 md:gap-8">
-                    <!-- Codes Promo -->
+            <!-- VUE 3 : DASHBOARD (GESTION) -->
+            <div id="view-dashboard" class="hidden h-full w-full bg-slate-50 flex flex-col">
+                <header class="bg-white px-4 md:px-8 py-4 md:py-6 border-b border-slate-200 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div><h2 class="text-xl md:text-2xl font-black text-slate-800 tracking-tight">Comptabilité</h2><p class="text-xs md:text-sm text-slate-500">Suivi des performances & Export</p></div>
+                    <div class="flex flex-wrap gap-2 md:gap-3 items-center bg-slate-50 p-2 rounded-lg border border-slate-200 w-full md:w-auto">
+                        <input type="date" id="export-start" class="px-2 py-1.5 md:py-2 border border-slate-200 rounded-md text-xs md:text-sm outline-none focus:border-brand-500 bg-white">
+                        <span class="text-slate-400 text-sm">à</span>
+                        <input type="date" id="export-end" class="px-2 py-1.5 md:py-2 border border-slate-200 rounded-md text-xs md:text-sm outline-none focus:border-brand-500 bg-white">
+                        <button onclick="exportCSV()" class="bg-emerald-100 text-emerald-700 hover:bg-emerald-200 px-3 md:px-5 py-1.5 md:py-2 rounded-md font-bold transition flex items-center gap-2 text-sm"><i class="fa-solid fa-file-excel"></i> <span class="hidden md:inline">Export Excel</span></button>
+                    </div>
+                </header>
+                <div class="p-4 md:p-8 flex-1 overflow-y-auto flex flex-col gap-4 md:gap-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+                        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col relative overflow-hidden"><div class="absolute right-0 top-0 w-2 h-full bg-brand-500"></div><span class="text-slate-400 font-bold uppercase tracking-wider text-[10px] mb-1">Chiffre d'Affaires</span><span id="stat-revenue" class="text-2xl md:text-3xl font-black text-slate-800">0 F</span></div>
+                        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col relative overflow-hidden"><div class="absolute right-0 top-0 w-2 h-full bg-emerald-500"></div><span class="text-slate-400 font-bold uppercase tracking-wider text-[10px] mb-1">Ventes Réalisées</span><span id="stat-sales-count" class="text-2xl md:text-3xl font-black text-slate-800">0</span></div>
+                        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col relative overflow-hidden"><div class="absolute right-0 top-0 w-2 h-full bg-purple-500"></div><span class="text-slate-400 font-bold uppercase tracking-wider text-[10px] mb-1">Articles Vendus</span><span id="stat-items-sold" class="text-2xl md:text-3xl font-black text-slate-800">0</span></div>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 flex-1 flex flex-col overflow-hidden">
+                        <div class="p-4 md:p-5 border-b border-slate-100 flex flex-col md:flex-row justify-between items-start md:items-center gap-3 bg-slate-50/50">
+                            <h3 class="font-bold text-slate-800">Historique des transactions</h3>
+                            <div class="relative w-full md:w-auto">
+                                <i class="fa-solid fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 text-xs"></i>
+                                <input type="text" id="search-ticket-input" placeholder="N° Ticket (ex: TK-...)" class="pl-8 pr-3 py-2 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 outline-none w-full md:w-64" onkeypress="if(event.key==='Enter') searchTicket()">
+                                <button onclick="searchTicket()" class="absolute right-1 top-1/2 transform -translate-y-1/2 bg-slate-800 text-white px-3 py-1 rounded-md text-xs font-bold">Chercher</button>
+                            </div>
+                        </div>
+                        <div class="flex-1 overflow-y-auto p-0">
+                            <table class="w-full text-left text-sm min-w-[600px]">
+                                <thead class="bg-white text-slate-400 font-semibold border-b border-slate-100 uppercase tracking-wider text-[10px] sticky top-0">
+                                    <tr><th class="p-3">Date/Heure</th><th class="p-3">Ticket</th><th class="p-3">Caissier</th><th class="p-3">Méthode</th><th class="p-3 text-right">Montant</th><th class="p-3 text-center">Action</th></tr>
+                                </thead>
+                                <tbody id="sales-history-body" class="divide-y divide-slate-50"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VUE 4 : ADMIN (PARAMÈTRES) -->
+            <div id="view-settings" class="hidden h-full w-full bg-slate-50 flex flex-col">
+                <header class="bg-white px-4 md:px-8 py-4 md:py-6 border-b border-slate-200">
+                    <h2 class="text-xl md:text-2xl font-black text-slate-800 tracking-tight">Administration</h2>
+                    <p class="text-xs md:text-sm text-slate-500">Configuration globale et Sécurité</p>
+                </header>
+                <div class="p-4 md:p-8 flex-1 overflow-y-auto grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-8 items-start">
+                    
                     <div class="bg-white p-4 md:p-6 rounded-2xl shadow-sm border border-slate-200">
-                        <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2"><i class="fa-solid fa-tag text-purple-500"></i> Codes Promotionnels limités</h3>
-                        <div class="flex flex-wrap md:flex-nowrap gap-2 mb-4">
-                            <input type="text" id="new-promo-code" class="flex-1 min-w-[100px] p-2 border border-slate-200 rounded-lg bg-slate-50 text-sm uppercase" placeholder="Code">
-                            <input type="number" id="new-promo-discount" class="w-20 p-2 border border-slate-200 rounded-lg bg-slate-50 text-sm" placeholder="% Remise">
-                            <input type="number" id="new-promo-limit" class="w-24 p-2 border border-slate-200 rounded-lg bg-slate-50 text-sm" placeholder="Max usage">
-                            <button onclick="addPromo()" class="w-full md:w-auto bg-slate-800 text-white px-4 py-2 rounded-lg font-bold hover:bg-slate-700 transition mt-2 md:mt-0">Ajouter</button>
-                        </div>
-                        <ul id="settings-promos-list" class="divide-y divide-slate-100 border border-slate-100 rounded-lg bg-slate-50 max-h-40 overflow-y-auto text-sm"></ul>
-                    </div>
-
-                    <!-- Sauvegarde -->
-                    <div class="bg-white p-4 md:p-6 rounded-2xl shadow-sm border border-slate-200">
-                        <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2"><i class="fa-solid fa-cloud-arrow-down text-emerald-500"></i> Sauvegarde (JSON)</h3>
-                        <div class="flex gap-2 md:gap-3 text-sm">
-                            <button onclick="exportJSON()" class="flex-1 bg-emerald-50 text-emerald-700 border border-emerald-200 py-2 md:py-3 rounded-lg font-bold hover:bg-emerald-100 transition"><i class="fa-solid fa-download md:mr-2"></i> <span class="hidden md:inline">Exporter</span></button>
-                            <label class="flex-1 bg-slate-50 text-slate-700 border border-slate-200 py-2 md:py-3 rounded-lg font-bold hover:bg-slate-100 transition cursor-pointer text-center flex items-center justify-center">
-                                <i class="fa-solid fa-upload md:mr-2"></i> <span class="hidden md:inline">Restaurer</span>
-                                <input type="file" accept=".json" class="hidden" onchange="importJSON(event)">
-                            </label>
+                        <h3 class="font-bold text-slate-800 mb-5 flex items-center gap-2"><i class="fa-solid fa-receipt text-brand-500"></i> Identité & Ticket</h3>
+                        <div class="space-y-4 text-sm">
+                            <div><label class="block font-semibold text-slate-600 mb-1">Nom de la boutique</label><input type="text" id="set-store-name" class="w-full p-2.5 border border-slate-200 rounded-lg bg-slate-50"></div>
+                            <div><label class="block font-semibold text-slate-600 mb-1">Adresse</label><input type="text" id="set-store-address" class="w-full p-2.5 border border-slate-200 rounded-lg bg-slate-50"></div>
+                            <div><label class="block font-semibold text-slate-600 mb-1">Téléphone</label><input type="text" id="set-store-phone" class="w-full p-2.5 border border-slate-200 rounded-lg bg-slate-50"></div>
+                            <div><label class="block font-semibold text-slate-600 mb-1">Infos Légales (RCCM/NIF)</label><input type="text" id="set-store-legal" class="w-full p-2.5 border border-slate-200 rounded-lg bg-slate-50"></div>
+                            <div><label class="block font-semibold text-slate-600 mb-1">Politique de retour (Texte libre)</label><input type="text" id="set-store-return" class="w-full p-2.5 border border-slate-200 rounded-lg bg-slate-50" placeholder="Ex: Ni repris ni échangé."></div>
+                            <button onclick="saveSettings()" class="bg-brand-600 text-white px-4 py-3 rounded-lg font-bold w-full hover:bg-brand-700 transition shadow-md">Sauvegarder l'identité</button>
                         </div>
                     </div>
 
-                    <div class="bg-red-50 p-4 md:p-6 rounded-2xl border border-red-100">
-                        <h3 class="font-bold text-red-600 mb-2 flex items-center gap-2"><i class="fa-solid fa-triangle-exclamation"></i> Remise à zéro</h3>
-                        <p class="text-xs text-red-500 mb-4 font-medium">Cette action effacera toutes les ventes et produits. Le code de sécurité est requis.</p>
-                        <button onclick="factoryReset()" class="w-full bg-red-600 text-white py-3 rounded-lg font-black hover:bg-red-700 transition tracking-widest uppercase shadow-md text-sm md:text-base"><i class="fa-solid fa-skull mr-2"></i> Formatage Usine</button>
+                    <div class="flex flex-col gap-4 md:gap-8">
+                        <!-- Codes Promo -->
+                        <div class="bg-white p-4 md:p-6 rounded-2xl shadow-sm border border-slate-200">
+                            <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2"><i class="fa-solid fa-tag text-purple-500"></i> Codes Promotionnels limités</h3>
+                            <div class="flex flex-wrap md:flex-nowrap gap-2 mb-4">
+                                <input type="text" id="new-promo-code" class="flex-1 min-w-[100px] p-2 border border-slate-200 rounded-lg bg-slate-50 text-sm uppercase" placeholder="Code">
+                                <input type="number" id="new-promo-discount" class="w-20 p-2 border border-slate-200 rounded-lg bg-slate-50 text-sm" placeholder="% Remise">
+                                <input type="number" id="new-promo-limit" class="w-24 p-2 border border-slate-200 rounded-lg bg-slate-50 text-sm" placeholder="Max usage">
+                                <button onclick="addPromo()" class="w-full md:w-auto bg-slate-800 text-white px-4 py-2 rounded-lg font-bold hover:bg-slate-700 transition mt-2 md:mt-0">Ajouter</button>
+                            </div>
+                            <ul id="settings-promos-list" class="divide-y divide-slate-100 border border-slate-100 rounded-lg bg-slate-50 max-h-40 overflow-y-auto text-sm"></ul>
+                        </div>
+
+                        <!-- Sauvegarde -->
+                        <div class="bg-white p-4 md:p-6 rounded-2xl shadow-sm border border-slate-200">
+                            <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2"><i class="fa-solid fa-cloud-arrow-down text-emerald-500"></i> Sauvegarde (JSON)</h3>
+                            <div class="flex gap-2 md:gap-3 text-sm">
+                                <button onclick="exportJSON()" class="flex-1 bg-emerald-50 text-emerald-700 border border-emerald-200 py-2 md:py-3 rounded-lg font-bold hover:bg-emerald-100 transition"><i class="fa-solid fa-download md:mr-2"></i> <span class="hidden md:inline">Exporter</span></button>
+                                <label class="flex-1 bg-slate-50 text-slate-700 border border-slate-200 py-2 md:py-3 rounded-lg font-bold hover:bg-slate-100 transition cursor-pointer text-center flex items-center justify-center">
+                                    <i class="fa-solid fa-upload md:mr-2"></i> <span class="hidden md:inline">Restaurer</span>
+                                    <input type="file" accept=".json" class="hidden" onchange="importJSON(event)">
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="bg-red-50 p-4 md:p-6 rounded-2xl border border-red-100">
+                            <h3 class="font-bold text-red-600 mb-2 flex items-center gap-2"><i class="fa-solid fa-triangle-exclamation"></i> Remise à zéro</h3>
+                            <p class="text-xs text-red-500 mb-4 font-medium">Cette action effacera toutes les ventes et produits. Le code de sécurité est requis.</p>
+                            <button onclick="factoryReset()" class="w-full bg-red-600 text-white py-3 rounded-lg font-black hover:bg-red-700 transition tracking-widest uppercase shadow-md text-sm md:text-base"><i class="fa-solid fa-skull mr-2"></i> Formatage Usine</button>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
 
-    </main>
+        </main>
     </div> <!-- FIN APP -->
 
     <!-- MODALES -->
@@ -424,7 +434,7 @@
             </div>
             <div class="receipt-paper w-full p-6 text-black font-mono text-[12px] leading-tight flex flex-col relative z-0">
                 <div class="text-center mb-4">
-                    <h2 class="text-xl font-black tracking-tighter uppercase mb-1" id="receipt-store-name">SYLLA MARKET</h2>
+                    <h2 class="text-xl font-black tracking-tighter uppercase mb-1" id="receipt-store-name">SYLLA</h2>
                     <p id="receipt-store-address">Cocody Riviera 2</p>
                     <p id="receipt-store-phone">Tel: +225 01 02 03 04 05</p>
                     <p id="receipt-store-legal">NIF: 123456789</p>
@@ -463,7 +473,7 @@
     <script>
         const defaultCategories = ["Épicerie", "Boissons", "Frais", "Services"];
         const defaultSettings = {
-            name: "SYLLA MARKET", address: "Cocody Riviera 2, Abidjan", phone: "Tel: +225 01 02 03 04 05",
+            name: "SYLLA", address: "Cocody Riviera 2, Abidjan", phone: "Tel: +225 01 02 03 04 05",
             legal: "NIF: 123456789 - RCCM: CI-ABJ-01", returnPolicy: "Les articles vendus ne sont ni repris ni échangés.",
             promos: [{code: "BIENVENUE", discount: 10, limit: 100, used: 0}]
         };
@@ -538,7 +548,9 @@
             document.getElementById('app-container').classList.remove('hidden');
             document.getElementById('header-user-role').textContent = currentUser.role;
             document.getElementById('header-user-name').textContent = currentUser.name;
-            document.getElementById('header-caisse-name').textContent = currentUser.caisse.split(' ')[0] + " " + currentUser.caisse.split(' ')[1];
+            
+            const caisseParts = currentUser.caisse.split(' ');
+            document.getElementById('header-caisse-name').textContent = caisseParts[0] + (caisseParts[1] ? " " + caisseParts[1] : "");
             
             document.querySelectorAll('.admin-only').forEach(el => el.classList.toggle('hidden', currentUser.role !== 'admin'));
             clearPin(); switchView('view-pos'); applySettings();
@@ -548,6 +560,12 @@
 
         // --- NAVIGATION & UI CAISSE ---
         function switchView(viewId) {
+            // SÉCURITÉ : Blocage physique de l'accès si l'utilisateur n'est pas Admin
+            if (currentUser?.role !== 'admin' && viewId !== 'view-pos') {
+                alert("Accès refusé : Cette section est réservée à l'administrateur.");
+                return;
+            }
+
             ['view-pos', 'view-stock', 'view-dashboard', 'view-settings'].forEach(id => document.getElementById(id).classList.add('hidden'));
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 btn.classList.replace('bg-brand-600', 'text-slate-400');
@@ -564,6 +582,12 @@
             if(viewId === 'view-dashboard') renderDashboard();
             if(viewId === 'view-settings') applySettings();
             if(viewId === 'view-pos') { renderCategoriesUI(); setCategoryFilter(currentCategoryFilter); document.getElementById('search-input').focus(); }
+        }
+
+        // --- GESTION MOBILE (PANIER) ---
+        function toggleMobileCart() {
+            const panel = document.getElementById('cart-panel');
+            panel.classList.toggle('translate-y-full');
         }
 
         function renderCategoriesUI() {
@@ -620,11 +644,13 @@
             if (cart.length === 0) {
                 container.innerHTML = `<div class="flex flex-col items-center justify-center h-full text-slate-300"><i class="fa-solid fa-basket-shopping text-5xl mb-3"></i><p class="font-bold">Panier vide</p></div>`;
                 document.getElementById('subtotal').textContent = "0 F"; document.getElementById('total').textContent = "0 F";
-                document.getElementById('promo-discount-row').classList.add('hidden'); document.getElementById('pay-button').disabled = true; return;
+                document.getElementById('promo-discount-row').classList.add('hidden'); document.getElementById('pay-button').disabled = true; 
+                updateMobileCartButton(0, 0); return;
             }
-            container.innerHTML = ''; let subtotal = 0;
+            container.innerHTML = ''; let subtotal = 0; let totalItemsCount = 0;
             cart.forEach((item, i) => {
                 subtotal += item.price * item.quantity;
+                totalItemsCount += item.quantity;
                 container.innerHTML += `
                     <div class="flex justify-between items-center bg-white p-3 border border-slate-200 shadow-sm rounded-xl">
                         <div class="w-1/2 pr-2"><p class="font-bold text-sm text-slate-800 leading-tight truncate">${item.name}</p><p class="text-[10px] font-mono text-slate-500">${formatFCFA(item.price)}/u</p></div>
@@ -643,6 +669,15 @@
             } else { document.getElementById('promo-discount-row').classList.add('hidden'); }
             document.getElementById('total').textContent = formatFCFA(total);
             document.getElementById('pay-button').disabled = false;
+            
+            updateMobileCartButton(total, totalItemsCount);
+        }
+
+        function updateMobileCartButton(total, count) {
+            document.getElementById('mobile-cart-total').textContent = formatFCFA(total);
+            const badge = document.getElementById('mobile-cart-badge');
+            badge.textContent = count;
+            if(count > 0) badge.classList.remove('hidden'); else badge.classList.add('hidden');
         }
 
         function addToCart(id) {
@@ -801,12 +836,13 @@
         }
 
         function renderDashboard() {
-            const filteredSales = getFilteredSales(); // Base metrics on filter
+            const filteredSales = getFilteredSales(); 
             const totalRev = filteredSales.reduce((s, x) => s + x.total, 0);
+            const salesCount = filteredSales.length;
             const totalItems = filteredSales.reduce((s, x) => s + x.items.reduce((sum, i)=>sum+i.quantity, 0), 0);
             
             document.getElementById('stat-revenue').textContent = formatFCFA(totalRev);
-            document.getElementById('stat-sales-count').textContent = filteredSales.length;
+            document.getElementById('stat-sales-count').textContent = salesCount;
             document.getElementById('stat-items-sold').textContent = totalItems;
 
             const tbody = document.getElementById('sales-history-body'); tbody.innerHTML = '';
