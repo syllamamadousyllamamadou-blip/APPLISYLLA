@@ -26,7 +26,14 @@
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
         body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+        
+        /* NOUVEAU : Bloque le zoom accidentel lors des frappes rapides sur mobile */
+        button, a, input, select { touch-action: manipulation; }
+        
+        .product-card:active { transform: scale(0.97); }
         
         .receipt-paper { background-color: #fff; box-shadow: 0 10px 25px rgba(0,0,0,0.1); color: black; }
         .receipt-edge { background-image: radial-gradient(circle at 10px 0, transparent 10px, white 11px); background-size: 20px 20px; background-repeat: repeat-x; height: 20px; margin-top: -1px; }
@@ -53,8 +60,8 @@
             <h2 class="text-2xl font-black text-slate-800 tracking-tight mb-1 text-center uppercase">SYLLA</h2>
             <p class="text-xs text-slate-500 mb-5 text-center font-semibold uppercase tracking-widest">Terminal Point de Vente</p>
             
-            <div class="w-full mb-3"><input type="text" id="login-name" class="w-full p-3 bg-slate-50 border border-slate-300 rounded focus:border-brand-600 focus:ring-1 focus:ring-brand-600 outline-none font-bold text-slate-800 text-center uppercase" placeholder="Nom Opérateur"></div>
-            <div class="w-full mb-4"><select id="login-caisse" class="w-full p-3 bg-slate-50 border border-slate-300 rounded focus:border-brand-600 focus:ring-1 focus:ring-brand-600 outline-none font-bold text-slate-800 text-center"><option value="Caisse 01">Caisse 01 (Principale)</option><option value="Caisse 02">Caisse 02 (Secondaire)</option></select></div>
+            <div class="w-full mb-3"><input type="text" id="login-name" class="w-full p-3 bg-slate-50 border border-slate-300 rounded focus:border-brand-600 focus:ring-1 focus:ring-brand-600 outline-none font-bold text-slate-800 text-center uppercase text-lg transition" placeholder="Nom Opérateur"></div>
+            <div class="w-full mb-4"><select id="login-caisse" class="w-full p-3 bg-slate-50 border border-slate-300 rounded focus:border-brand-600 focus:ring-1 focus:ring-brand-600 outline-none font-bold text-slate-800 text-center text-lg transition cursor-pointer"><option value="Caisse 01">Caisse 01 (Principale)</option><option value="Caisse 02">Caisse 02 (Secondaire)</option></select></div>
 
             <div class="w-full mb-2">
                 <div id="pin-display" class="flex justify-center gap-3 mb-4">
@@ -482,7 +489,7 @@
             document.getElementById(v).classList.remove('hidden');
             const ab = document.getElementById('nav-'+v.split('-')[1]); if(ab){ ab.classList.add('bg-brand-600','text-white'); ab.classList.remove('text-slate-400'); }
             if(v==='view-stock') renderStock(); if(v==='view-dashboard') renderDashboard(); if(v==='view-settings') applySettings();
-            if(v==='view-pos') { renderCats(); filterProducts(document.getElementById('search-input').value); document.getElementById('search-input').focus(); }
+            if(v==='view-pos') { renderCats(); filterProducts(document.getElementById('search-input').value); if(window.innerWidth > 1024) document.getElementById('search-input').focus(); }
         }
 
         // --- POS & SCANNER ---
@@ -524,12 +531,12 @@
         function addToCart(id) {
             const p=products.find(x=>x.id===id); if(p.manageStock!==false && p.stock<=0) return alert("Rupture");
             const e=cart.find(x=>x.id===id); if(e){ if(p.manageStock!==false && e.quantity>=p.stock) return alert("Stock max"); e.quantity++; } else cart.push({...p, quantity:1});
-            renderCart(); document.getElementById('search-input').focus();
+            renderCart(); if(window.innerWidth > 1024) document.getElementById('search-input').focus();
         }
-        function updateQty(i,c) { const p=products.find(x=>x.id===cart[i].id); if(c>0 && p.manageStock!==false && cart[i].quantity>=p.stock) return alert("Stock max !"); item.quantity+=c; if(cart[i].quantity<=0) cart.splice(i,1); renderCart(); }
+        function updateQty(i,c) { const p=products.find(x=>x.id===cart[i].id); if(c>0 && p.manageStock!==false && cart[i].quantity>=p.stock) return alert("Stock max !"); cart[i].quantity+=c; if(cart[i].quantity<=0) cart.splice(i,1); renderCart(); }
         
         function silentClearCart() { cart=[]; activePromo=null; document.getElementById('promo-code-input').value=''; renderCart(); }
-        function promptClearCart() { if(cart.length && confirm("Vider le panier ?")) { silentClearCart(); document.getElementById('search-input').focus(); } }
+        function promptClearCart() { if(cart.length && confirm("Vider le panier ?")) { silentClearCart(); if(window.innerWidth > 1024) document.getElementById('search-input').focus(); } }
         
         function applyPromoCode() { const c=document.getElementById('promo-code-input').value.trim().toUpperCase(); if(!c){activePromo=null; renderCart(); return;} const p=appSettings.promos.find(x=>x.code===c); if(p){ if(p.limit>0 && (p.used||0)>=p.limit) return alert("Code expiré."); activePromo=p; renderCart(); }else{alert("Invalide"); document.getElementById('promo-code-input').value=''; activePromo=null; renderCart(); } }
 
@@ -549,7 +556,7 @@
         function selectPaymentMethod(m) { cPayMeth=m; ['especes','mobile','carte'].forEach(id=>{document.getElementById(`btn-pay-${id}`).className="border border-slate-300 text-slate-600 hover:bg-slate-100 py-2 rounded font-black flex items-center justify-center gap-1 transition text-[10px] uppercase";}); document.getElementById(`btn-pay-${m}`).className="border-2 border-brand-500 bg-brand-50 text-brand-700 py-2 rounded font-black flex items-center justify-center gap-1 transition text-[10px] uppercase"; }
         function processPayment() {
             if(!cart.length) return; let sub = cart.reduce((s,i)=>s+(i.price*i.quantity),0); finalTot = activePromo ? sub-(sub*(activePromo.discount/100)) : sub;
-            if(cPayMeth==='especes') { document.getElementById('cash-modal-total').textContent=formatFCFA(finalTot); document.getElementById('cash-given').value=''; document.getElementById('cash-change').textContent='0 F'; document.getElementById('cash-change').className="text-2xl font-black text-green-500"; document.getElementById('btn-val-cash').disabled=false; document.getElementById('cash-modal').classList.remove('hidden'); setTimeout(()=>{document.getElementById('cash-modal-content').classList.replace('scale-95','scale-100'); document.getElementById('cash-given').focus();},10); }
+            if(cPayMeth==='especes') { document.getElementById('cash-modal-total').textContent=formatFCFA(finalTot); document.getElementById('cash-given').value=''; document.getElementById('cash-change').textContent='0 F'; document.getElementById('cash-change').className="text-2xl font-black text-slate-300"; document.getElementById('btn-val-cash').disabled=false; document.getElementById('cash-modal').classList.remove('hidden'); setTimeout(()=>{document.getElementById('cash-modal-content').classList.replace('scale-95','scale-100'); document.getElementById('cash-given').focus();},10); }
             else if(cPayMeth==='mobile') { document.getElementById('mobile-provider-modal').classList.remove('hidden'); setTimeout(()=>document.getElementById('mobile-provider-content').classList.replace('scale-95','scale-100'), 10); }
             else { finalizePayment(finalTot, 'Carte Bancaire'); }
         }
@@ -614,7 +621,7 @@
             document.getElementById('modal-content').classList.replace('scale-100','scale-95');
             setTimeout(() => { 
                 document.getElementById('modal-overlay').classList.add('hidden'); 
-                document.getElementById('search-input').focus(); 
+                if(window.innerWidth > 1024) document.getElementById('search-input').focus(); 
             }, 200);
         }
 
