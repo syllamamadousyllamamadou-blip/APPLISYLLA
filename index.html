@@ -106,7 +106,7 @@
                                 <i class="fa-solid fa-barcode absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400"></i>
                                 <input type="text" id="search-input" onkeypress="handleSearchKey(event)" oninput="filterProducts(this.value)" placeholder="Scanner code-barres (Entrée) ou rechercher..." class="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-300 rounded focus:border-brand-500 focus:bg-white focus:ring-1 focus:ring-brand-500 outline-none text-sm font-bold uppercase transition" autofocus>
                             </div>
-                            <button onclick="startCameraScanner()" class="bg-brand-600 text-white px-4 rounded hover:bg-brand-700 transition flex items-center justify-center shadow-sm" title="Scanner avec la caméra">
+                            <button onclick="startCameraScanner('pos')" class="bg-brand-600 text-white px-4 rounded hover:bg-brand-700 transition flex items-center justify-center shadow-sm" title="Scanner avec la caméra">
                                 <i class="fa-solid fa-camera"></i>
                             </button>
                         </div>
@@ -282,7 +282,10 @@
                         <input type="file" id="prod-img" accept="image/*" class="hidden" onchange="handleProductImage(event)">
                     </div>
                     <div class="flex-1 space-y-2">
-                        <input type="text" id="prod-ref" class="w-full p-2 border border-slate-300 rounded focus:border-brand-500 uppercase" placeholder="Référence (ex: ART-001)">
+                        <div class="flex gap-2">
+                            <input type="text" id="prod-ref" class="w-full p-2 border border-slate-300 rounded focus:border-brand-500 uppercase" placeholder="Réf ou Scan">
+                            <button onclick="startCameraScanner('product')" class="bg-slate-800 text-white px-3 rounded shadow-sm hover:bg-slate-700 transition" title="Scanner Code-Barres"><i class="fa-solid fa-barcode"></i></button>
+                        </div>
                         <select id="prod-cat" class="w-full p-2 border border-slate-300 rounded focus:border-brand-500"></select>
                     </div>
                 </div>
@@ -797,10 +800,14 @@
 
         // --- SCANNER CAMERA ---
         let html5QrcodeScanner = null;
-        function startCameraScanner() {
+        let currentScannerTarget = 'pos'; // 'pos' ou 'product'
+
+        function startCameraScanner(target = 'pos') {
+            currentScannerTarget = target;
             document.getElementById('scanner-modal').classList.remove('hidden');
             if(!html5QrcodeScanner) {
-                html5QrcodeScanner = new Html5QrcodeScanner("qr-reader", { fps: 10, qrbox: {width: 250, height: 250} }, false);
+                // Optimisation: fps plus élevé et zone de scan rectangulaire (idéale pour code-barres 1D)
+                html5QrcodeScanner = new Html5QrcodeScanner("qr-reader", { fps: 30, qrbox: {width: 250, height: 150} }, false);
             }
             html5QrcodeScanner.render(onScanSuccess, onScanFailure);
         }
@@ -812,16 +819,22 @@
         }
         function onScanSuccess(decodedText, decodedResult) {
             stopCameraScanner();
-            const inp = document.getElementById('search-input');
-            inp.value = decodedText;
             
-            const m = products.find(p => p.ref.toLowerCase()===decodedText.toLowerCase() || p.name.toLowerCase()===decodedText.toLowerCase());
-            if(m) { 
-                addToCart(m.id); 
-                inp.value=''; 
-                filterProducts(''); 
-            } else {
-                filterProducts(decodedText);
+            if (currentScannerTarget === 'pos') {
+                const inp = document.getElementById('search-input');
+                inp.value = decodedText;
+                
+                const m = products.find(p => p.ref.toLowerCase()===decodedText.toLowerCase() || p.name.toLowerCase()===decodedText.toLowerCase());
+                if(m) { 
+                    addToCart(m.id); 
+                    inp.value=''; 
+                    filterProducts(''); 
+                } else {
+                    filterProducts(decodedText);
+                }
+            } else if (currentScannerTarget === 'product') {
+                document.getElementById('prod-ref').value = decodedText;
+                window.alert("Code-barres scanné avec succès !");
             }
         }
         function onScanFailure(error) { /* Silencieux pour ne pas spammer la console pendant la recherche */ }
